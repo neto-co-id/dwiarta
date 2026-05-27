@@ -32,6 +32,8 @@ class DatabaseSeeder extends Seeder
         $this->seedPackages();
         $this->seedServices();
         $this->seedPortfolios();
+
+        $this->call(PagesSeeder::class);
     }
 
     private function seedWhitelabel(): void
@@ -112,10 +114,10 @@ class DatabaseSeeder extends Seeder
     private function seedReminderSchedules(): void
     {
         $data = [
-            ['1 Bulan Setelah', 1, 'months', 'Halo {nama}, terima kasih sudah mempercayakan momen Anda kepada Dwiarta sebulan lalu. Apakah ada momen baru yang ingin kami abadikan? 😊'],
-            ['3 Bulan Setelah', 3, 'months', 'Halo {nama}, sudah 3 bulan sejak kita bekerja sama. Kami ingin tetap menjadi bagian dari momen Anda — ada rencana sesi baru?'],
-            ['6 Bulan Setelah', 6, 'months', 'Halo {nama}, sudah setengah tahun! Apakah ada momen spesial mendatang yang bisa kami bantu dokumentasikan?'],
-            ['1 Tahun Setelah', 12, 'months', 'Halo {nama}, selamat 1 tahun sejak kita bekerja sama 🎉 Apakah Anda ingin merayakannya dengan sesi baru?'],
+            ['1 Bulan Setelah', 1, 'months', 'Halo {customer}, terima kasih sudah mempercayakan momen Anda kepada {brand} sebulan lalu. Apakah ada momen baru yang ingin kami abadikan?'],
+            ['3 Bulan Setelah', 3, 'months', 'Halo {customer}, sudah 3 bulan sejak kita bekerja sama. Kami ingin tetap menjadi bagian dari momen Anda — ada rencana sesi baru?'],
+            ['6 Bulan Setelah', 6, 'months', 'Halo {customer}, sudah setengah tahun! Apakah ada momen spesial mendatang yang bisa kami bantu dokumentasikan?'],
+            ['1 Tahun Setelah', 12, 'months', 'Halo {customer}, selamat 1 tahun sejak kita bekerja sama. Apakah Anda ingin merayakannya dengan sesi baru?'],
         ];
 
         foreach ($data as $i => [$name, $value, $unit, $message]) {
