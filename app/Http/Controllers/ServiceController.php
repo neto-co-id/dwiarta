@@ -2,26 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Package;
-use App\Models\Service;
+use App\Models\Page;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class ServiceController extends Controller
 {
     public function __invoke(Request $request)
     {
-        $packages = Package::query()
-            ->where('is_active', true)
-            ->with('category')
-            ->orderByDesc('is_featured')
-            ->orderBy('sort_order')
-            ->get();
+        $page = Page::bySlug('layanan')->first();
 
-        $services = Service::query()
-            ->where('is_active', true)
-            ->orderBy('sort_order')
-            ->get();
+        if (! $page || ! $page->isAccessibleTo($request)) {
+            throw new NotFoundHttpException;
+        }
 
-        return view('services.index', compact('packages', 'services'));
+        return view('pages.show', compact('page'));
     }
 }

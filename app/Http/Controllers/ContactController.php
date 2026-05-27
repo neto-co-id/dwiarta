@@ -2,14 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Page;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class ContactController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('contact.index');
+        $page = Page::bySlug('kontak')->first();
+
+        if (! $page || ! $page->isAccessibleTo($request)) {
+            throw new NotFoundHttpException;
+        }
+
+        return view('pages.show', compact('page'));
     }
 
     public function submit(Request $request)
